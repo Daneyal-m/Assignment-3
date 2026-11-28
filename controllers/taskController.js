@@ -14,6 +14,7 @@ exports.newForm = (req, res) => {
   res.render('tasks/form', { title: 'Add item', task: {}, dueValue: '', errors: [], editing: false });
 };
 
+//Create
 exports.create = async (req, res, next) => {
   try {
     await Task.create({
@@ -35,6 +36,7 @@ exports.create = async (req, res, next) => {
   }
 };
 
+//Edit
 exports.editForm = async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return next(); 
@@ -48,6 +50,7 @@ exports.editForm = async (req, res, next) => {
   }
 };
 
+//Update
 exports.update = async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return next();
@@ -79,10 +82,22 @@ exports.update = async (req, res, next) => {
   }
 };
 
+
 exports.home = async (req, res, next) => {
   try {
     const tasks = await Task.find().sort({ dueDate: 1 }).lean();
     res.render('index', { tasks });
+  } catch (err) {
+    next(err);
+  }
+};
+
+//Delete
+exports.remove = async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return next();
+    await Task.findByIdAndDelete(req.params.id);
+    res.redirect('/tasks');
   } catch (err) {
     next(err);
   }

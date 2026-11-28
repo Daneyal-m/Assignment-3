@@ -1,8 +1,49 @@
+
+
+:root {
+  --bg: #f4f5f7;
+  --ink: #1f2a3c;
+  --mark: #ffd84d;
+  --muted: #5b6b80;
+  --line: #d9dee5;
+}
+
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  color: var(--ink);
+  background-color: var(--bg);
 }
-main {
-  flex: 1;
+main { flex: 1; }
+
+h1, h2, .navbar-brand {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
 }
+
+.navbar.bg-dark, footer.bg-dark { background-color: var(--ink) !important; }
+
+
+.btn-primary {
+  background-color: var(--mark);
+  border-color: var(--mark);
+  color: var(--ink);
+  font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #ffe27a;
+  border-color: #ffe27a;
+  color: var(--ink);
+}
+
+
+main > .table, main > form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+main > form { padding: 1.5rem; }
+main > .table { margin-bottom: 0; }
+.table thead th { background: var(--ink); color: #fff; }
+.text-muted { color: var(--muted) !important; }

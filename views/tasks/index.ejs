@@ -25,17 +25,47 @@
       
       <% tasks.forEach(t => { %>
         <tr>
-          <td><%= t.title %></td>
+          <td>
+            <%= t.title %>
+            <% if (t.notes) { %>
+              <div class="small text-muted"><%= t.notes %></div>
+            <% } %>
+          </td>
           <td><%= t.course %></td>
           <td><%= t.type %></td>
           <td><%= new Date(t.dueDate).toLocaleDateString('en-CA', { timeZone: 'UTC' }) %></td>
           <td><%= t.priority %></td>
           <td><%= t.status %></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="/tasks/<%= t._id %>/edit">Edit</a></td>
+          <td>
+              <a class="btn btn-sm btn-outline-primary" href="/tasks/<%= t._id %>/edit">Edit</a>
+              <button type="button" class="btn btn-sm btn-outline-danger"
+              data-bs-toggle="modal" data-bs-target="#deleteModal"
+              data-id="<%= t._id %>" data-title="<%= t.title %>">Delete</button>
+          </td>
         </tr>
       <% }) %>
     </tbody>
   </table>
 <% } %>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="deleteModalLabel">Delete this item?</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        You are about to delete <strong id="deleteTitle"></strong>. This cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="post" action="">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 
 <%- include('../partials/footer') %>

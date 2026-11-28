@@ -15,7 +15,9 @@ const taskSchema = new mongoose.Schema(
             description: {
                 type: String, required:false, trim:true },
             status: 
-                { type: String, enum: ['Not started', 'In progress', 'Done'], default: 'Not started' }
+                { type: String, enum: ['Not started', 'In progress', 'Done'], default: 'Not started' },
+            notes: 
+                { type: String, trim: true, default: '' }
     },
     { timestamps: true }
 );

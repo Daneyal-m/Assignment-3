@@ -29,7 +29,12 @@
       <tbody>
         <% tasks.forEach(t => { %>
           <tr>
-            <td><%= t.title %></td>
+            <td>
+            <%= t.title %>
+            <% if (t.notes) { %>
+                <div class="small text-muted"><%= t.notes %></div>
+            <% } %>
+            </td>
             <td><%= t.course %></td>
             <td><%= t.type %></td>
             <td><%= new Date(t.dueDate).toLocaleDateString('en-CA', { timeZone: 'UTC' }) %></td>
