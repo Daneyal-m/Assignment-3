@@ -2,7 +2,12 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h2 mb-0">All items</h1>
-  <a href="/tasks/new" class="btn btn-primary">Add item</a>
+  <!-- add button (logged in users only)-->
+  <% if (locals.user) { %>
+    <a href="/tasks/new" class="btn btn-primary">Add item</a>
+  <% } else { %>
+    <a href="/login" class="btn btn-outline-secondary">Log in to add items</a>
+  <% } %>
 </div>
 
 <% if (tasks.length === 0) { %>
@@ -36,8 +41,10 @@
           <td><%= new Date(t.dueDate).toLocaleDateString('en-CA', { timeZone: 'UTC' }) %></td>
           <td><%= t.priority %></td>
           <td><%= t.status %></td>
+          <!-- Edit and Delete (logged in users only)-->
           <td>
               <a class="btn btn-sm btn-outline-primary" href="/tasks/<%= t._id %>/edit">Edit</a>
+              <!-- open the confirmation poprup instead of deldeting straight away-->
               <button type="button" class="btn btn-sm btn-outline-danger"
               data-bs-toggle="modal" data-bs-target="#deleteModal"
               data-id="<%= t._id %>" data-title="<%= t.title %>">Delete</button>
@@ -48,6 +55,7 @@
   </table>
 <% } %>
 
+<!-- Delete confirmation modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -59,7 +67,9 @@
         You are about to delete <strong id="deleteTitle"></strong>. This cannot be undone.
       </div>
       <div class="modal-footer">
+        <!-- Cancel button -->
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <!-- Submit button for the delete form -->
         <form id="deleteForm" method="post" action="">
           <button type="submit" class="btn btn-danger">Delete</button>
         </form>

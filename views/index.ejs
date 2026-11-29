@@ -3,16 +3,23 @@
 <section class="py-4">
   <h1 class="display-5">Assignment Tracker</h1>
   <p class="lead">Keep track of your upcoming assignments, exams and quizzes in one place.</p>
-  <a href="/tasks/new" class="btn btn-primary btn-lg">
-    <i class="fa-solid fa-plus"></i> Add item
-  </a>
+
+  <% if (locals.user) { %> <!-- Guests are sent to the login page, logged in users go to the form -->
+    <a href="/tasks/new" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-plus"></i> Add item
+    </a>
+  <% } else { %>
+    <a href="/login" class="btn btn-primary btn-lg">Log in to add items</a>
+  <% } %>
   <a href="/tasks" class="btn btn-outline-secondary btn-lg">View all items</a>
 </section>
 
+<!-- list of saved items -->
 <section class="mt-4">
   <h2 class="h4 mb-3">Your work</h2>
 
   <% if (tasks.length === 0) { %>
+    <!-- showen when the collection has no documents -->
     <div class="alert alert-info">Nothing here yet. Add your first item.</div>
   <% } else { %>
     <table class="table table-striped align-middle">
@@ -27,6 +34,7 @@
         </tr>
       </thead>
       <tbody>
+        <!-- One table row per item-->
         <% tasks.forEach(t => { %>
           <tr>
             <td>

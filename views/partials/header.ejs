@@ -1,3 +1,5 @@
+<!--shared header included at the top of each page-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> | Assignment Tracker</title>
 
+  <!--bootstrap and fontawesome links-->
   <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/fontawesome/css/all.min.css">
 
+  <!--custom css-->
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -18,10 +22,22 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="/tasks">All items</a></li>
-      </ul>
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+      <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="/tasks">All items</a></li>
+      <% if (locals.user) { %>
+        <li class="nav-item">
+          <span class="navbar-text text-light">Signed in as <strong><%= locals.user.displayName %></strong></span>
+        </li>
+        <li class="nav-item">
+          <form method="post" action="/logout" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+          </form>
+        </li>
+      <% } else { %>
+        <li class="nav-item"><a class="btn btn-sm btn-primary" href="/login">Log in</a></li>
+      <% } %>
+    </ul>
     </div>
   </div>
 </nav>

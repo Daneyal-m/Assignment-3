@@ -1,5 +1,6 @@
+/* custom stylesheet */
 
-
+/* color palette*/
 :root {
   --bg: #f4f5f7;
   --ink: #1f2a3c;
@@ -8,6 +9,7 @@
   --line: #d9dee5;
 }
 
+/* plain background, keeping footer at the bottom of the page*/
 body {
   min-height: 100vh;
   display: flex;
@@ -15,16 +17,19 @@ body {
   color: var(--ink);
   background-color: var(--bg);
 }
+
 main { flex: 1; }
 
+/* headings and the site name are bold*/
 h1, h2, .navbar-brand {
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 800;
 }
 
+/* Navbar and footer color */
 .navbar.bg-dark, footer.bg-dark { background-color: var(--ink) !important; }
 
-
+/* Main buttons (Add items, Log in, Save changes */
 .btn-primary {
   background-color: var(--mark);
   border-color: var(--mark);
@@ -37,7 +42,7 @@ h1, h2, .navbar-brand {
   color: var(--ink);
 }
 
-
+/* The list table and the Add/Edit form */
 main > .table, main > form {
   background: #fff;
   border: 1px solid var(--line);
@@ -45,5 +50,5 @@ main > .table, main > form {
 }
 main > form { padding: 1.5rem; }
 main > .table { margin-bottom: 0; }
-.table thead th { background: var(--ink); color: #fff; }
+.table thead th { background: var(--ink); color: #fff; } /* Table header row */
 .text-muted { color: var(--muted) !important; }

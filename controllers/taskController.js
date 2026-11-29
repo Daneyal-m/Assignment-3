@@ -1,6 +1,7 @@
 const Task = require('../models/task');
 const mongoose = require('mongoose');
 
+// READ (all): the public list page
 exports.list = async (req, res, next) => {
     try {
         const tasks = await Task.find().sort({ dueDate: 1 }).lean();
@@ -10,11 +11,11 @@ exports.list = async (req, res, next) => {
     }
 }
 
+// CREATE: show empty form to create a new item.
 exports.newForm = (req, res) => {
   res.render('tasks/form', { title: 'Add item', task: {}, dueValue: '', errors: [], editing: false });
 };
-
-//Create
+//receive the form and save a new item in MongoDB
 exports.create = async (req, res, next) => {
   try {
     await Task.create({
@@ -26,7 +27,7 @@ exports.create = async (req, res, next) => {
       status: req.body.status,
       notes: req.body.notes
     });
-    res.redirect('/tasks'); 
+    res.redirect('/tasks'); // back to the list after saving.
   } catch (err) {
     if (err.name === 'ValidationError') {
       const errors = Object.values(err.errors).map((e) => e.message);
@@ -36,7 +37,7 @@ exports.create = async (req, res, next) => {
   }
 };
 
-//Edit
+// UPDATE: show form to edit an existing item.
 exports.editForm = async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return next(); 
@@ -50,7 +51,7 @@ exports.editForm = async (req, res, next) => {
   }
 };
 
-//Update
+//receive the form and save changes to an existing item in MongoDB
 exports.update = async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return next();
@@ -82,7 +83,7 @@ exports.update = async (req, res, next) => {
   }
 };
 
-
+// READ (home page): the public home page with a list of all items, sorted by due date.
 exports.home = async (req, res, next) => {
   try {
     const tasks = await Task.find().sort({ dueDate: 1 }).lean();
@@ -92,7 +93,7 @@ exports.home = async (req, res, next) => {
   }
 };
 
-//Delete
+// DELETE: remove an existing item.
 exports.remove = async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return next();

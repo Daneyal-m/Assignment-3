@@ -2,6 +2,7 @@
 
 <h1 class="h2 mb-3"><%= title %></h1>
 
+<!-- validation messages from the controller-->
 <% if (errors.length) { %>
   <div class="alert alert-danger">
     <ul class="mb-0">
@@ -10,7 +11,9 @@
   </div>
 <% } %>
 
+<!-- Editing sends a PUT request, adding a hidden _method field -->
 <form method="post" action="<%= editing ? '/tasks/' + task._id + '?_method=PUT' : '/tasks' %>">
+
   <div class="mb-3">
     <label for="title" class="form-label">Title</label>
     <input class="form-control" id="title" name="title" required value="<%= task.title || '' %>">
@@ -23,6 +26,7 @@
     </div>
     <div class="col-md-6">
       <label for="dueDate" class="form-label">Due date</label>
+      <!-- dueValue is already formatted as a date string -->
       <input class="form-control" type="date" id="dueDate" name="dueDate" required value="<%= dueValue %>">
     </div>
   </div>
