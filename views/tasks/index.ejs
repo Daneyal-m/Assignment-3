@@ -23,7 +23,9 @@
         <th>Due</th>
         <th>Priority</th>
         <th>Status</th>
-        <th>Actions</th>
+        <% if (locals.user) { %>
+          <th>Actions</th>
+        <% } %>
       </tr>
     </thead>
     <tbody>
@@ -42,19 +44,22 @@
           <td><%= t.priority %></td>
           <td><%= t.status %></td>
           <!-- Edit and Delete (logged in users only)-->
-          <td>
+          <% if (locals.user) { %>
+            <td>
               <a class="btn btn-sm btn-outline-primary" href="/tasks/<%= t._id %>/edit">Edit</a>
-              <!-- open the confirmation poprup instead of deldeting straight away-->
+              <!-- open the confirmation popup instead of deleting straight away-->
               <button type="button" class="btn btn-sm btn-outline-danger"
-              data-bs-toggle="modal" data-bs-target="#deleteModal"
-              data-id="<%= t._id %>" data-title="<%= t.title %>">Delete</button>
-          </td>
+                data-bs-toggle="modal" data-bs-target="#deleteModal"
+                data-id="<%= t._id %>" data-title="<%= t.title %>">Delete</button>
+            </td>
+          <% } %>
         </tr>
       <% }) %>
     </tbody>
   </table>
 <% } %>
 
+<% if (locals.user) { %>
 <!-- Delete confirmation modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
@@ -77,5 +82,6 @@
     </div>
   </div>
 </div>
+<% } %>
 
 <%- include('../partials/footer') %>
